@@ -1,0 +1,4 @@
+sarvamai
+gradio
+numpy
+matplotlib
