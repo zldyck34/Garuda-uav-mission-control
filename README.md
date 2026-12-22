@@ -130,8 +130,6 @@ The application generates:
 
 6. Execute the cells to launch the Gradio interface.
 
-> **Security note:** Never commit actual API keys or credentials to GitHub. Keep secrets in environment variables or a local secrets manager.
-
 ## Project Scope and Limitations
 
 - This is a rapid prototype developed within approximately one hour.
