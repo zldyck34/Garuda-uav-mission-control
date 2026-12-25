@@ -29,6 +29,10 @@ During the session:
 
 The underlying speech recognition, language-model and text-to-speech capabilities are provided by Sarvam AI's models and APIs. The Garuda concept, application design, prompt structure, telemetry schema, visualisation logic and Gradio interface were implemented by our team for this prototype.
 
+## Team
+
+Built together by [Naman](https://github.com/zldyck34) and [Yuvraj Choudhary](https://github.com/kc-yuvraj). The original repository is [kc-yuvraj/garuda-uav-mission-control](https://github.com/kc-yuvraj/garuda-uav-mission-control).
+
 ## System Architecture and Workflow
 
 ### 1. Voice Input and Speech Recognition
@@ -100,7 +104,7 @@ The application generates:
 1. Clone the repository:
 
    ```bash
-   git clone https://github.com/kc-yuvraj/garuda-uav-mission-control.git
+   git clone https://github.com/zldyck34/garuda-uav-mission-control.git
    cd garuda-uav-mission-control
    ```
 
