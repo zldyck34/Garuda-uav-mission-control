@@ -1,5 +1,7 @@
 # Garuda – Voice-Driven UAV Mission Control Prototype
 
+**Live demo: https://garuda-voice-pilot.vercel.app**
+
 ## Project Overview
 
 Garuda is a voice-driven UAV mission-control prototype that uses Sarvam AI's multilingual speech and language models to interpret pilot commands and generate structured mission telemetry.
