@@ -52,7 +52,7 @@ def run_mission(pilot_text):
             "Status": telemetry.get("status", "ACTIVE"),
             "Action": action,
             "Heading": direction,
-            "Distance": f"{distance} m",
+            "Distance": "—" if distance is None else f"{distance} m",
             "Sensor": sensor,
             "Radio reply": ack,
         },
