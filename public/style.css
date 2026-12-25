@@ -73,6 +73,12 @@ dl { display: grid; grid-template-columns: auto 1fr; gap: 4px 16px; margin: 0; }
 dt { color: var(--muted); text-transform: uppercase; font-size: 12px; letter-spacing: 0.1em; align-self: center; }
 dd { margin: 0; color: var(--green); }
 audio { width: 100%; color-scheme: dark; }
-pre { overflow: auto; background: var(--field); padding: 12px; font-size: 12px; }
+
+#recording { display: grid; gap: 6px; background: var(--field); border: 1px solid #ff5c5c; border-radius: 3px; padding: 10px 12px; }
+.live { color: #ff5c5c; font: 700 13px var(--head); letter-spacing: 0.14em; }
+.live::before { content: "●"; margin-right: 8px; animation: blink 1s steps(2, start) infinite; }
+@keyframes blink { to { visibility: hidden; } }
+@media (prefers-reduced-motion: reduce) { .live::before { animation: none; } }
+#wave { width: 100%; height: 64px; }
 .pictures { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 260px), 1fr)); gap: 16px; }
 .pictures img { width: 100%; border: 1px solid var(--line); }

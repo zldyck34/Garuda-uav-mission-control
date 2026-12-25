@@ -47,7 +47,6 @@ def run_mission(pilot_text):
     altitude = telemetry.get("altitude_meters", 250)
     return {
         "transcript": pilot_text,
-        "telemetry": telemetry,
         "summary": {
             "Status": telemetry.get("status", "ACTIVE"),
             "Action": action,

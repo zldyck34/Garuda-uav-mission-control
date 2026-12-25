@@ -1,4 +1,7 @@
 const MAX_RECORDING_MS = 29000; // Sarvam's speech-to-text takes at most 30 seconds.
+const PAUSE_MS = 1800; // this much quiet after speech ends the recording
+const NO_SPEECH_MS = 8000;
+const MIN_SPEECH_LEVEL = 0.015; // loudness from 0 to 1
 
 const byId = (id) => document.getElementById(id);
 const recordButton = byId('record');
@@ -22,7 +25,9 @@ async function startRecording() {
   const chunks = [];
   recorder = new MediaRecorder(stream);
   recorder.ondataavailable = (event) => chunks.push(event.data);
+  const stopMeter = watchVoice(stream, recorder);
   recorder.onstop = () => {
+    stopMeter();
     stream.getTracks().forEach((track) => track.stop());
     recordButton.textContent = '● Record';
     const type = recorder.mimeType.split(';')[0];
@@ -30,8 +35,49 @@ async function startRecording() {
   };
   recorder.start();
   recordButton.textContent = '■ Stop';
-  const current = recorder;
-  setTimeout(() => current.state === 'recording' && current.stop(), MAX_RECORDING_MS);
+}
+
+// Draws the voice as moving bars and stops the recorder after a pause.
+function watchVoice(stream, current) {
+  const context = new AudioContext();
+  const analyser = context.createAnalyser();
+  context.createMediaStreamSource(stream).connect(analyser);
+  const samples = new Float32Array(analyser.fftSize);
+  const canvas = byId('wave');
+  const pen = canvas.getContext('2d');
+  const levels = new Array(60).fill(0);
+  const started = Date.now();
+  let lastSpoke = 0;
+  let background = Infinity; // the quietest level heard, so a noisy room still counts as a pause
+  byId('recording').hidden = false;
+  byId('audio-note').hidden = true;
+
+  const tick = setInterval(() => {
+    analyser.getFloatTimeDomainData(samples);
+    const level = Math.sqrt(samples.reduce((sum, x) => sum + x * x, 0) / samples.length);
+    const now = Date.now();
+    if (level > 0) background = Math.min(background, level);
+    if (level > Math.max(MIN_SPEECH_LEVEL, Math.min(background * 3, 0.05))) lastSpoke = now;
+
+    levels.shift();
+    levels.push(level);
+    pen.clearRect(0, 0, canvas.width, canvas.height);
+    pen.fillStyle = '#4dffb4';
+    levels.forEach((value, i) => {
+      const height = Math.max(3, Math.min(1, value * 6) * canvas.height);
+      pen.fillRect(i * 10, (canvas.height - height) / 2, 6, height);
+    });
+    byId('timer').textContent = `0:${String(Math.floor((now - started) / 1000)).padStart(2, '0')}`;
+
+    const paused = lastSpoke ? now - lastSpoke > PAUSE_MS : now - started > NO_SPEECH_MS;
+    if ((paused || now - started > MAX_RECORDING_MS) && current.state === 'recording') current.stop();
+  }, 50);
+
+  return () => {
+    clearInterval(tick);
+    context.close();
+    byId('recording').hidden = true;
+  };
 }
 
 function setBusy(busy) {
@@ -63,7 +109,6 @@ async function send(text) {
 function show(result) {
   byId('status').hidden = true;
   byId('transcript').textContent = result.transcript;
-  byId('telemetry').textContent = JSON.stringify(result.telemetry, null, 2);
 
   const rows = Object.entries(result.summary).flatMap(([label, value]) => {
     const term = document.createElement('dt');

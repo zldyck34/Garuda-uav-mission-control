@@ -24,6 +24,11 @@
           <button id="record" type="button" class="light">● Record</button>
           <label class="light button">Upload audio<input id="upload" type="file" accept="audio/*" hidden></label>
         </div>
+        <div id="recording" hidden>
+          <span class="live">REC <span id="timer">0:00</span></span>
+          <canvas id="wave" width="600" height="80" aria-hidden="true"></canvas>
+          <span class="note">Stops on its own when you pause.</span>
+        </div>
         <p id="audio-note" class="note" hidden></p>
         <textarea id="text" rows="3" maxlength="500" aria-label="Type a command" placeholder="ड्रोन को उत्तर-पूर्व दिशा में 1500 मीटर ले जाओ और थर्मल कैमरा ऑन करो"></textarea>
         <button id="send" type="button" class="dark">Send command</button>
@@ -43,10 +48,6 @@
           <p id="transcript"></p>
           <dl id="summary"></dl>
           <audio id="reply" controls></audio>
-          <details>
-            <summary>Telemetry JSON</summary>
-            <pre id="telemetry"></pre>
-          </details>
         </div>
       </section>
     </div>
