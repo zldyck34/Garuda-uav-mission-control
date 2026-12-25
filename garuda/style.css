@@ -1,0 +1,19 @@
+/* Inspired by the look of sarvam.ai: warm glow fading through periwinkle to white. */
+body, gradio-app {
+  background: linear-gradient(180deg, #f9741c 0, #ffa860 150px, #cfdaff 330px, #fff 620px) no-repeat #fff !important;
+}
+.gradio-container { width: 100% !important; max-width: 1080px !important; margin: 0 auto !important; background: transparent !important; }
+footer { display: none !important; }
+
+.hero { text-align: center; padding: 48px 12px 32px; color: #1f1f1f; }
+.hero .eyebrow { display: inline-block; font-size: 14px; color: #1e2033; border-block: 1px solid #6a88e2; padding: 6px 12px; }
+.hero h1 { font-family: Newsreader, Georgia, serif; font-weight: 400; font-size: clamp(48px, 9vw, 76px); line-height: 1.1; margin: 16px 0 8px; color: #1f1f1f; }
+.hero p { font-size: 18px; line-height: 1.7; color: #2b2d3f; margin: 0; }
+
+.card { background: #fff; border: 1px solid #e6e9f4; border-radius: 24px; padding: 24px !important; box-shadow: 0 12px 40px rgba(52, 72, 140, 0.10); }
+.card h2 { font-family: Newsreader, Georgia, serif; font-weight: 500; font-size: 28px; }
+
+button.primary, button.secondary { border-radius: 999px !important; font-weight: 600; }
+button.primary { background: linear-gradient(#3a3f5c, #1e2033) !important; color: #fff !important; border: none !important; }
+button.secondary { background: linear-gradient(#fff, #f0f1f5) !important; color: #1e2033 !important; border: 1px solid #dde0ea !important; }
+button.primary:hover, button.secondary:hover { filter: brightness(1.06); }

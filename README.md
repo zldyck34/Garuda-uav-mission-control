@@ -37,7 +37,7 @@ Built together by [Naman](https://github.com/zldyck34) and [Yuvraj Choudhary](ht
 
 ### 1. Voice Input and Speech Recognition
 
-Users provide voice commands through a microphone or by uploading an audio file in the Gradio interface. Sarvam Saaras v3 (`saaras:v3`) transcribes the audio into text.
+Users provide voice commands through a microphone or by uploading an audio file in the Gradio interface. Sarvam Saaras v4 (`saaras:v4`) transcribes the audio into text.
 
 ### 2. Command Understanding
 
@@ -57,7 +57,7 @@ The generated JSON includes:
 
 ### 4. Voice Feedback
 
-Sarvam's Text-to-Speech API generates a Hindi voice acknowledgement from the model's response. The generated audio is displayed in the Gradio interface.
+Sarvam's Bulbul v3 (`bulbul:v3`) generates a Hindi voice acknowledgement from the model's response. The generated audio is displayed in the Gradio interface.
 
 ### 5. Visualisation
 
@@ -73,7 +73,7 @@ The application generates:
 
 - Python
 - Sarvam AI Python SDK
-- Sarvam Saaras v3
+- Sarvam Saaras v4
 - Sarvam 105B Conversations
 - Sarvam Text-to-Speech API
 - Gradio
@@ -93,46 +93,32 @@ The application generates:
 
 ## Repository Structure
 
-| File | Description |
-|---|---|
-| `garuda_uav_mission_control.ipynb` | Complete project implementation |
-| `README.md` | Project documentation |
-| `requirements.txt` | Python dependencies |
+```
+app.py              starts the app
+garuda/
+  mission.py        the Sarvam calls: speech to text, command, spoken reply
+  visuals.py        radar map and camera pictures (simulated)
+  ui.py             the Gradio screen
+  style.css         the look
+requirements.txt    Python packages
+.env.example        template for your API key
+```
 
 ## Installation and Usage
 
-1. Clone the repository:
+```bash
+git clone https://github.com/zldyck34/garuda-uav-mission-control.git
+cd garuda-uav-mission-control
+pip install -r requirements.txt
+```
 
-   ```bash
-   git clone https://github.com/zldyck34/garuda-uav-mission-control.git
-   cd garuda-uav-mission-control
-   ```
+Get a key at [dashboard.sarvam.ai](https://dashboard.sarvam.ai), copy `.env.example` to `.env` and paste the key after `SARVAM_API_KEY=`. Then:
 
-2. Install the dependencies:
+```bash
+python app.py
+```
 
-   ```bash
-   pip install -r requirements.txt
-   ```
-
-3. Obtain a Sarvam API key.
-
-4. Configure the API key using the `SARVAM_API_KEY` environment variable before running the notebook. For example:
-
-   ```bash
-   # Linux / macOS
-   export SARVAM_API_KEY="your-sarvam-api-key"
-   ```
-
-   ```powershell
-   # Windows PowerShell
-   $env:SARVAM_API_KEY = "your-sarvam-api-key"
-   ```
-
-   The notebook uses a placeholder value when `SARVAM_API_KEY` is not set, so a real key is required for API calls to succeed.
-
-5. Open `garuda_uav_mission_control.ipynb` in Jupyter or Google Colab.
-
-6. Execute the cells to launch the Gradio interface.
+Open the address it prints (usually http://127.0.0.1:7860).
 
 ## Project Scope and Limitations
 
