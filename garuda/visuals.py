@@ -35,40 +35,40 @@ def heading_angle(direction):
 
 
 def radar_map(direction, distance_m, action):
-    fig, ax = new_figure((5, 5), "#ffffff")
-    ax.set_facecolor("#ffffff")
+    fig, ax = new_figure((5, 5), "#0b1319")
+    ax.set_facecolor("#0b1319")
     draw_range_rings(ax)
 
     distance = distance_m if (distance_m and distance_m > 0) else 1200
     angle = math.radians(heading_angle(direction))
     x, y = distance * math.cos(angle), distance * math.sin(angle)
 
-    ax.plot([0, x], [0, y], color="#f9741c", linestyle="-", lw=2, alpha=0.8)
-    ax.arrow(0, 0, x * 0.85, y * 0.85, head_width=80, head_length=100, fc="#f9741c", ec="#f9741c", lw=1.5)
-    ax.plot(0, 0, "s", color="#1e2033", markersize=9, label="Base HQ [Origin]")
-    ax.plot(x, y, "^", color="#e4572e", markersize=11, label=f"UAV [{action}]")
+    ax.plot([0, x], [0, y], color="#ffb02e", linestyle="-", lw=2, alpha=0.8)
+    ax.arrow(0, 0, x * 0.85, y * 0.85, head_width=80, head_length=100, fc="#ffb02e", ec="#ffb02e", lw=1.5)
+    ax.plot(0, 0, "s", color="#4dffb4", markersize=9, label="Base HQ [Origin]")
+    ax.plot(x, y, "^", color="#ff5c5c", markersize=11, label=f"UAV [{action}]")
 
     limit = max(3000, distance + 600)
     ax.set_xlim(-limit, limit)
     ax.set_ylim(-limit, limit)
     ax.set_title(f"RADAR: {action} ({direction} - {distance}m)",
-                 color="#6a88e2", fontsize=10, fontweight="bold", pad=10)
-    ax.legend(facecolor="#ffffff", edgecolor="#6a88e2", labelcolor="#1e2033", loc="upper right", fontsize=8)
+                 color="#4dffb4", fontsize=10, fontweight="bold", pad=10)
+    ax.legend(facecolor="#0b1319", edgecolor="#4dffb4", labelcolor="#d7e8e2", loc="upper right", fontsize=8)
     ax.axis("off")
     return to_data_url(fig)
 
 
 def draw_range_rings(ax):
     for r in [500, 1000, 1500, 2000, 2500]:
-        ax.add_patch(Circle((0, 0), r, color="#6a88e2", fill=False, linestyle="--", alpha=0.5, lw=1))
-        ax.text(0, r + 30, f"{r}m", color="#6a88e2", fontsize=7, ha="center", alpha=0.9)
-    ax.axhline(0, color="#6a88e2", alpha=0.15, lw=0.8)
-    ax.axvline(0, color="#6a88e2", alpha=0.15, lw=0.8)
+        ax.add_patch(Circle((0, 0), r, color="#4dffb4", fill=False, linestyle="--", alpha=0.3, lw=1))
+        ax.text(0, r + 30, f"{r}m", color="#4dffb4", fontsize=7, ha="center", alpha=0.9)
+    ax.axhline(0, color="#4dffb4", alpha=0.15, lw=0.8)
+    ax.axvline(0, color="#4dffb4", alpha=0.15, lw=0.8)
 
 
 def camera_snapshot(sensor, altitude_m, direction, is_before=False):
-    fig, ax = new_figure((5, 3.8), "#1e2033")
-    ax.set_facecolor("#1e2033")
+    fig, ax = new_figure((5, 3.8), "#0b1319")
+    ax.set_facecolor("#0b1319")
 
     is_thermal = "thermal" in str(sensor).lower() or "ir" in str(sensor).lower()
     cmap = "cividis" if is_before else ("inferno" if is_thermal else "terrain")
