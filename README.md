@@ -111,8 +111,8 @@ requirements.txt    Python packages
 ## Installation and Usage
 
 ```bash
-git clone https://github.com/zldyck34/garuda-uav-mission-control.git
-cd garuda-uav-mission-control
+git clone https://github.com/zldyck34/Garuda-uav-mission-control.git
+cd Garuda-uav-mission-control
 pip install -r requirements.txt
 ```
 
