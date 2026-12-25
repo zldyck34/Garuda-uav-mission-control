@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Garuda · UAV Mission Control</title>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;600&family=Newsreader:opsz,wght@6..72,400;6..72,500&display=swap">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="hero">
+    <span class="eyebrow">Voice-driven mission control · simulated</span>
+    <h1>Garuda</h1>
+    <p>Speak a command in Hindi, Hinglish or English.<br>
+    Sarvam's models turn it into drone instructions and reply in Hindi.</p>
+  </header>
+
+  <main>
+    <div class="columns">
+      <section class="card">
+        <h2>Command</h2>
+        <div class="row">
+          <button id="record" type="button" class="light">● Record</button>
+          <label class="light button">Upload audio<input id="upload" type="file" accept="audio/*" hidden></label>
+        </div>
+        <p id="audio-note" class="note" hidden></p>
+        <textarea id="text" rows="3" maxlength="500" aria-label="Type a command" placeholder="ड्रोन को उत्तर-पूर्व दिशा में 1500 मीटर ले जाओ और थर्मल कैमरा ऑन करो"></textarea>
+        <button id="send" type="button" class="dark">Send command</button>
+        <p class="note">Try one</p>
+        <div class="presets">
+          <button type="button" class="light" data-command="ड्रोन को उत्तर-पूर्व दिशा में 1500 मीटर ले जाओ और थर्मल कैमरा ऑन करो">Patrol north-east, 1500 m, thermal</button>
+          <button type="button" class="light" data-command="तत्काल सभी कार्य बंद कर बेस पर वापस आओ">Return to base</button>
+          <button type="button" class="light" data-command="300 मीटर ऊंचाई पर चारों तरफ सर्विलांस शुरू करो और डे-लाइट कैमरा रखो">Surveillance at 300 m</button>
+        </div>
+      </section>
+
+      <section class="card" aria-live="polite">
+        <h2>Response</h2>
+        <p id="status" class="note">Waiting for a command.</p>
+        <div id="response" hidden>
+          <p class="note">Heard</p>
+          <p id="transcript"></p>
+          <dl id="summary"></dl>
+          <audio id="reply" controls></audio>
+          <details>
+            <summary>Telemetry JSON</summary>
+            <pre id="telemetry"></pre>
+          </details>
+        </div>
+      </section>
+    </div>
+
+    <section id="views" class="card" hidden>
+      <h2>Simulated view</h2>
+      <div class="pictures">
+        <img id="radar" alt="Radar map of the simulated route">
+        <img id="camera_before" alt="Simulated camera before the command">
+        <img id="camera_after" alt="Simulated camera after the command">
+      </div>
+    </section>
+  </main>
+  <script src="script.js"></script>
+</body>
+</html>

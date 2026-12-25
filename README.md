@@ -27,7 +27,7 @@ During the session:
 - Our team independently conceived the Garuda idea and made the architectural, design and implementation decisions.
 - The resulting prototypes were subsequently reviewed by the hosts.
 
-The underlying speech recognition, language-model and text-to-speech capabilities are provided by Sarvam AI's models and APIs. The Garuda concept, application design, prompt structure, telemetry schema, visualisation logic and Gradio interface were implemented by our team for this prototype.
+The underlying speech recognition, language-model and text-to-speech capabilities are provided by Sarvam AI's models and APIs. The Garuda concept, application design, prompt structure, telemetry schema, visualisation logic and web page were implemented by our team for this prototype.
 
 ## Team
 
@@ -37,7 +37,7 @@ Built together by [Naman](https://github.com/zldyck34) and [Yuvraj Choudhary](ht
 
 ### 1. Voice Input and Speech Recognition
 
-Users provide voice commands through a microphone or by uploading an audio file in the Gradio interface. Sarvam Saaras v4 (`saaras:v4`) transcribes the audio into text.
+Users provide voice commands through a microphone or by uploading an audio file in the web page. Sarvam Saaras v4 (`saaras:v4`) transcribes the audio into text.
 
 ### 2. Command Understanding
 
@@ -57,7 +57,7 @@ The generated JSON includes:
 
 ### 4. Voice Feedback
 
-Sarvam's Bulbul v3 (`bulbul:v3`) generates a Hindi voice acknowledgement from the model's response. The generated audio is displayed in the Gradio interface.
+Sarvam's Bulbul v3 (`bulbul:v3`) generates a Hindi voice acknowledgement from the model's response. The generated audio is displayed in the web page.
 
 ### 5. Visualisation
 
@@ -76,7 +76,7 @@ The application generates:
 - Sarvam Saaras v4
 - Sarvam 105B Conversations
 - Sarvam Text-to-Speech API
-- Gradio
+- FastAPI, HTML, CSS and JavaScript
 - NumPy
 - Matplotlib
 
@@ -89,17 +89,19 @@ The application generates:
 - Radar-style trajectory visualisation.
 - Simulated camera snapshots.
 - Preset mission commands.
-- Interactive Gradio interface.
+- Interactive web page.
 
 ## Repository Structure
 
 ```
-app.py              starts the app
+app.py              web server
 garuda/
   mission.py        the Sarvam calls: speech to text, command, spoken reply
   visuals.py        radar map and camera pictures (simulated)
-  ui.py             the Gradio screen
+public/
+  index.html        the page
   style.css         the look
+  script.js         recording, sending and showing results
 requirements.txt    Python packages
 .env.example        template for your API key
 ```
@@ -118,7 +120,11 @@ Get a key at [dashboard.sarvam.ai](https://dashboard.sarvam.ai), copy `.env.exam
 python app.py
 ```
 
-Open the address it prints (usually http://127.0.0.1:7860).
+Open http://localhost:7860.
+
+## Deploying
+
+Import the repository at [vercel.com/new](https://vercel.com/new) and add `SARVAM_API_KEY` as an environment variable. Anyone who opens the site uses that key's credits.
 
 ## Project Scope and Limitations
 

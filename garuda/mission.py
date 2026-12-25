@@ -1,6 +1,5 @@
 """The Sarvam calls: speech to text, command to telemetry, text to speech."""
 
-import base64
 import json
 import os
 
@@ -27,9 +26,8 @@ Do NOT return any markdown backticks or commentary outside the JSON block.
 """
 
 
-def transcribe(audio_file):
-    with open(audio_file, "rb") as f:
-        return client.speech_to_text.transcribe(file=f, model="saaras:v4").transcript
+def transcribe(audio):
+    return client.speech_to_text.transcribe(file=audio, model="saaras:v4").transcript
 
 
 def interpret(pilot_text):
@@ -61,15 +59,12 @@ def parse_json(content):
     return json.loads(content)
 
 
-def speak(text, out_path):
-    """Save the spoken reply as a WAV file. Returns None if speech fails."""
+def speak(text):
+    """Return the spoken reply as base64 WAV, or None if speech fails."""
     try:
         response = client.text_to_speech.convert(
             text=text, model="bulbul:v3", language_code="hi-IN", speaker="aditya"
         )
-        if response.audios:
-            with open(out_path, "wb") as f:
-                f.write(base64.b64decode(response.audios[0]))
     except Exception:
         return None
-    return out_path
+    return response.audios[0] if response.audios else None

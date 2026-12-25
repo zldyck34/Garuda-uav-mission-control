@@ -1,16 +1,17 @@
 """Draws the simulated radar map and camera pictures. Nothing here is real flight data."""
 
+import base64
+import io
 import math
-from pathlib import Path
+import os
+import tempfile
 
-import matplotlib
+# A serverless host only lets us write to the temp folder.
+os.environ.setdefault("MPLCONFIGDIR", tempfile.gettempdir())
 
-matplotlib.use("Agg")
-import matplotlib.pyplot as plt
 import numpy as np
-
-OUTPUT_DIR = Path("outputs")
-OUTPUT_DIR.mkdir(exist_ok=True)
+from matplotlib.figure import Figure
+from matplotlib.patches import Circle
 
 # Degrees anticlockwise from east. The diagonals come first: "south-east" also contains "east".
 HEADINGS = [
@@ -34,7 +35,7 @@ def heading_angle(direction):
 
 
 def radar_map(direction, distance_m, action):
-    fig, ax = plt.subplots(figsize=(5, 5), facecolor="#ffffff")
+    fig, ax = new_figure((5, 5), "#ffffff")
     ax.set_facecolor("#ffffff")
     draw_range_rings(ax)
 
@@ -54,19 +55,19 @@ def radar_map(direction, distance_m, action):
                  color="#6a88e2", fontsize=10, fontweight="bold", pad=10)
     ax.legend(facecolor="#ffffff", edgecolor="#6a88e2", labelcolor="#1e2033", loc="upper right", fontsize=8)
     ax.axis("off")
-    return save(fig, "radar_flight_map.png")
+    return to_data_url(fig)
 
 
 def draw_range_rings(ax):
     for r in [500, 1000, 1500, 2000, 2500]:
-        ax.add_patch(plt.Circle((0, 0), r, color="#6a88e2", fill=False, linestyle="--", alpha=0.5, lw=1))
+        ax.add_patch(Circle((0, 0), r, color="#6a88e2", fill=False, linestyle="--", alpha=0.5, lw=1))
         ax.text(0, r + 30, f"{r}m", color="#6a88e2", fontsize=7, ha="center", alpha=0.9)
     ax.axhline(0, color="#6a88e2", alpha=0.15, lw=0.8)
     ax.axvline(0, color="#6a88e2", alpha=0.15, lw=0.8)
 
 
 def camera_snapshot(sensor, altitude_m, direction, is_before=False):
-    fig, ax = plt.subplots(figsize=(5, 3.8), facecolor="#1e2033")
+    fig, ax = new_figure((5, 3.8), "#1e2033")
     ax.set_facecolor("#1e2033")
 
     is_thermal = "thermal" in str(sensor).lower() or "ir" in str(sensor).lower()
@@ -85,13 +86,13 @@ def camera_snapshot(sensor, altitude_m, direction, is_before=False):
     ax.set_title("CAMERA: BEFORE COMMAND" if is_before else "CAMERA: AFTER EXECUTION",
                  color=colour, fontsize=9, fontweight="bold", pad=6)
     ax.axis("off")
-    return save(fig, f"cam_{'before' if is_before else 'after'}.png")
+    return to_data_url(fig)
 
 
 def fake_terrain(is_before, is_thermal):
-    np.random.seed(42 if is_before else 99)
+    random = np.random.RandomState(42 if is_before else 99)
     x, y = np.meshgrid(np.linspace(-3, 3, 200), np.linspace(-3, 3, 200))
-    terrain = np.sin(x * 1.2) * np.cos(y * 1.2) + np.random.normal(0, 0.08, (200, 200))
+    terrain = np.sin(x * 1.2) * np.cos(y * 1.2) + random.normal(0, 0.08, (200, 200))
     if is_thermal and not is_before:
         terrain[90:115, 90:115] += 2.2  # two warm "targets"
         terrain[140:155, 60:80] += 2.5
@@ -106,8 +107,14 @@ def draw_crosshairs(ax, colour):
         ax.plot([-0.3, 0.3], [height, height], color=colour, lw=0.8, alpha=0.7)
 
 
-def save(fig, name):
-    path = str(OUTPUT_DIR / name)
-    fig.savefig(path, bbox_inches="tight", dpi=100, facecolor=fig.get_facecolor())
-    plt.close(fig)
-    return path
+def new_figure(size, colour):
+    # Figure() instead of pyplot: pyplot keeps shared state, and requests can overlap.
+    fig = Figure(figsize=size, facecolor=colour)
+    return fig, fig.subplots()
+
+
+def to_data_url(fig):
+    """Return the picture as text the page can show, so nothing is written to disk."""
+    buffer = io.BytesIO()
+    fig.savefig(buffer, format="png", bbox_inches="tight", dpi=100, facecolor=fig.get_facecolor())
+    return "data:image/png;base64," + base64.b64encode(buffer.getvalue()).decode()
